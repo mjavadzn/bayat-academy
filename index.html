@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <script>(function(){document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark"})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>آکادمی بیات — کتابخانه پرامپت‌های هوش مصنوعی</title>
+  <meta name="description" content="کتابخانه تخصصی پرامپت‌های هوش مصنوعی به زبان فارسی و انگلیسی">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark brand-mark-img"><img src="assets/logo.svg" alt="لوگوی آکادمی بیات"></span>
+      <span>آکادمی بیات<small>کتابخانه پرامپت‌های هوش مصنوعی</small></span>
+    </a>
+    <nav class="main-nav" aria-label="ناوبری اصلی">
+      <a href="index.html">خانه</a>
+      <a href="prompts.html">کتابخانه پرامپت‌ها</a>
+      <a href="prompts.html?type=image">پرامپت‌های تصویری</a>
+      <a href="prompts.html?type=video">پرامپت‌های ویدیویی</a>
+      <a href="prompts.html?type=text">پرامپت‌های متنی</a>
+      <a href="about.html">درباره ما</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn search-trigger" href="prompts.html" aria-label="جستجو"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <a class="icon-btn bm-link" href="bookmarks.html" aria-label="ذخیره‌شده‌ها" title="ذخیره‌شده‌ها"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21C7 16.5 3 13.2 3 9.3 3 6.4 5.2 4.5 7.7 4.5c1.7 0 3.3.9 4.3 2.4a5.1 5.1 0 0 1 4.3-2.4C18.8 4.5 21 6.4 21 9.3c0 3.9-4 7.2-9 11.7Z"/></svg></a>
+      <button class="icon-btn theme-toggle" aria-label="تغییر تم">
+        <span class="icon-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.7 4.7l1.8 1.8M17.5 17.5l1.8 1.8M4.7 19.3l1.8-1.8M17.5 6.5l1.8-1.8"/></svg></span>
+        <span class="icon-moon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A8.5 8.5 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg></span>
+      </button>
+      <a class="btn btn-primary" href="courses.html">مشاهده دوره‌ها</a>
+      <button class="icon-btn menu-btn" aria-label="منو"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav">
+    <a href="index.html">خانه</a><a href="prompts.html">کتابخانه پرامپت‌ها</a>
+    <a href="prompts.html?type=image">تصویری</a><a href="prompts.html?type=video">ویدیویی</a>
+    <a href="prompts.html?type=text">متنی</a><a href="about.html">درباره ما</a>
+    <a href="courses.html" style="color:var(--accent);font-weight:700">مشاهده دوره‌ها</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <span class="hero-badge"><span class="dot"></span> کتابخانه پرامپت دوزبانه — فارسی و English</span>
+    <h1 class="hero-title">پرامپت درست را پیدا کن،<br><span class="gradient-text">ایده‌ات را همین امروز اجرا کن.</span></h1>
+    <p class="hero-sub">کتابخانه تخصصی پرامپت‌های هوش مصنوعی برای تصویر، ویدیو و متن — هر پرامپت با نسخه فارسی و انگلیسی، راهنمای گام‌به‌گام و کپی فوری.</p>
+
+    <div class="hero-panel">
+      <form class="search-bar" action="prompts.html" method="get">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" name="q" placeholder="دنبال چه پرامپتی هستید؟ مثلاً «عکاسی محصول»…" aria-label="جستجوی پرامپت">
+        <button class="btn btn-primary" type="submit">جستجو</button>
+      </form>
+      <div class="tabs" role="tablist">
+        <a class="tab active" href="prompts.html">همه پرامپت‌ها</a>
+        <a class="tab" href="prompts.html?type=image">🖼 تصویری</a>
+        <a class="tab" href="prompts.html?type=video">🎬 ویدیویی</a>
+        <a class="tab" href="prompts.html?type=text">📝 متنی</a>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hstat"><b>+۵٬۰۰۰</b><span>کاربر فعال ماهانه</span></div>
+      <div class="hstat"><b>+۳۰۰</b><span>پرامپت تست‌شده</span></div>
+      <div class="hstat"><b>FA / EN</b><span>کاملاً دوزبانه</span></div>
+      <div class="hstat"><b>۹</b><span>مدل هوش مصنوعی</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div><h2 class="hl-md">دسته‌بندی‌ها</h2><p>بر اساس حوزه کاری خودتان مرور کنید</p></div>
+      <a class="link-more" href="prompts.html">مشاهده همه ←</a>
+    </div>
+    <div class="cat-grid" id="homeCats"></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-head">
+      <div><h2 class="hl-md">پرامپت‌های منتخب آکادمی</h2><p>بهترین‌های این هفته به انتخاب تیم تحریریه</p></div>
+      <a class="link-more" href="prompts.html">همه پرامپت‌ها ←</a>
+    </div>
+    <div class="grid-cards" id="featuredGrid"></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="banner-slider">
+      <div class="slide active">
+        <h3>دوره جامع مهندسی پرامپت 🚀</h3>
+        <p>از مبتدی تا حرفه‌ای؛ یاد بگیرید چطور از هوش مصنوعی نتیجه حرفه‌ای بگیرید. ثبت‌نام دوره‌های جدید باز شد.</p>
+        <a class="btn" href="courses.html">مشاهده دوره‌ها</a>
+      </div>
+      <div class="slide">
+        <h3>هر هفته پرامپت‌های جدید 🎁</h3>
+        <p>کتابخانه آکادمی بیات هر هفته با پرامپت‌های تازه و تست‌شده به‌روزرسانی می‌شود.</p>
+        <a class="btn" href="prompts.html">مرور کتابخانه</a>
+      </div>
+      <div class="slide">
+        <h3>پرامپت دوزبانه، بدون سردرگمی 🌐</h3>
+        <p>هر پرامپت هم نسخه فارسی دارد و هم نسخه انگلیسی حرفه‌ای؛ با یک کلیک بین دو زبان جابه‌جا شوید.</p>
+        <a class="btn" href="prompts.html">امتحان کنید</a>
+      </div>
+      <div class="banner-dots" role="tablist"><button aria-label="بنر ۱"></button><button aria-label="بنر ۲"></button><button aria-label="بنر ۳"></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-head"><div><h2 class="hl-md">تازه‌ترین پرامپت‌ها</h2><p>جدیدترین اضافه‌شده‌ها به کتابخانه</p></div><a class="link-more" href="prompts.html">مشاهده همه ←</a></div>
+    <div class="grid-cards" id="latestGrid"></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-head"><div><h2 class="hl-md">چرا آکادمی بیات؟</h2><p>تجربه‌ای که استفاده از هوش مصنوعی را ساده می‌کند</p></div></div>
+    <div class="feat-grid">
+      <div class="feat-card reveal"><div class="cat-icon">🌐</div><h3>دوزبانه و دقیق</h3><p>هر پرامپت دو نسخه جداگانه فارسی و انگلیسی دارد؛ نه ترجمه ماشینی، نه ابهام زبانی.</p></div>
+      <div class="feat-card reveal"><div class="cat-icon">🧭</div><h3>راهنمای گام‌به‌گام</h3><p>هر پرامپت با آموزش استفاده، متغیرهای قابل شخصی‌سازی و پارامترهای پیشنهادی همراه است.</p></div>
+      <div class="feat-card reveal"><div class="cat-icon">⚡</div><h3>کپی فوری</h3><p>با یک کلیک پرامپت کامل را کپی کنید و مستقیم در ابزار مورد نظرتان بچسبانید.</p></div>
+      <div class="feat-card reveal"><div class="cat-icon">🎓</div><h3>پشتوانه آموزشی</h3><p>دوره‌های تخصصی آکادمی بیات مسیر یادگیری شما از پرامپت تا محصول را کامل می‌کند.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat reveal"><b>+۵٬۰۰۰</b><span>کاربر فعال ماهانه</span></div>
+      <div class="stat reveal"><b>۱۲</b><span>دسته‌بندی تخصصی</span></div>
+      <div class="stat reveal"><b>FA / EN</b><span>پشتیبانی دوزبانه کامل</span></div>
+      <div class="stat reveal"><b>۹</b><span>مدل هوش مصنوعی پشتیبانی‌شده</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="cta-band">
+      <h2>معلّم هوش مصنوعی می‌خواهید شوید؟</h2>
+      <p>در دوره‌های آکادمی بیات یاد می‌گیرید مثل یک متخصص با مدل‌های زبانی و تصویری کار کنید.</p>
+      <a class="btn btn-lg" href="courses.html">شروع یادگیری</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" style="color:#fff">
+          <img class="footer-logo" src="assets/logo2.svg" alt="آکادمی بیات — Bayat Academy">
+          <span class="sr-hidden" hidden>آکادمی بیات</span>
+        </a>
+        <p>مرجع تخصصی پرامپت‌های هوش مصنوعی برای فارسی‌زبانان؛ کشف، فهم و استفاده فوری از پرامپت‌های باکیفیت.</p>
+        <div class="socials">
+          <a href="#" aria-label="اینستاگرام">📷</a><a href="#" aria-label="تلگرام">✈️</a><a href="#" aria-label="یوتیوب">▶️</a><a href="#" aria-label="لینکدین">in</a>
+        </div>
+      </div>
+      <div>
+        <h4>کتابخانه پرامپت</h4>
+        <ul><li><a href="prompts.html?type=image">پرامپت‌های تصویری</a></li><li><a href="prompts.html?type=video">پرامپت‌های ویدیویی</a></li><li><a href="prompts.html?type=text">پرامپت‌های متنی</a></li><li><a href="prompts.html">همه پرامپت‌ها</a></li></ul>
+      </div>
+      <div>
+        <h4>آکادمی</h4>
+        <ul><li><a href="about.html">درباره آکادمی بیات</a></li><li><a href="courses.html">دوره‌های آموزشی</a></li><li><a href="about.html#resources">منابع یادگیری</a></li><li><a href="contact.html">تماس با ما</a></li></ul>
+      </div>
+      <div>
+        <h4>لینک‌های مفید</h4>
+        <ul><li><a href="#">حریم خصوصی</a></li><li><a href="#">قوانین استفاده</a></li><li><a href="#">سوالات متداول</a></li><li><a href="contact.html">پشتیبانی</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© ۱۴۰۴ آکادمی بیات — تمامی حقوق محفوظ است.</span><span>ساخته‌شده با ❤️ برای جامعه فارسی‌زبان هوش مصنوعی</span></div>
+  </div>
+</footer>
+
+<div class="toast" role="status">✓ پرامپت کپی شد</div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // دسته‌های صفحه اصلی
+  document.getElementById("homeCats").innerHTML = CATEGORIES.slice(0, 8).map(function (c) {
+    const n = PROMPTS.filter(function (p) { return p.category === c.name; }).length;
+    return '<a class="cat-card" href="prompts.html?cat=' + encodeURIComponent(c.name) + '"><span class="cat-icon">' + c.icon + '</span><strong>' + c.name + '</strong><span class="count">' + n + ' پرامپت</span></a>';
+  }).join("");
+  document.getElementById("featuredGrid").innerHTML = PROMPTS.filter(function (p) { return p.featured; }).map(renderCard).join("");
+  document.getElementById("latestGrid").innerHTML = PROMPTS.slice().reverse().slice(0, 6).map(renderCard).join("");
+</script>
+</body>
+</html>

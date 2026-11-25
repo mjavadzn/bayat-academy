@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <script>(function(){document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark"})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>جزئیات پرامپت — آکادمی بیات</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark brand-mark-img"><img src="assets/logo.svg" alt="لوگوی آکادمی بیات"></span>
+      <span>آکادمی بیات<small>کتابخانه پرامپت‌های هوش مصنوعی</small></span>
+    </a>
+    <nav class="main-nav" aria-label="ناوبری اصلی">
+      <a href="index.html">خانه</a>
+      <a href="prompts.html">کتابخانه پرامپت‌ها</a>
+      <a href="prompts.html?type=image">پرامپت‌های تصویری</a>
+      <a href="prompts.html?type=video">پرامپت‌های ویدیویی</a>
+      <a href="prompts.html?type=text">پرامپت‌های متنی</a>
+      <a href="about.html">درباره ما</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn search-trigger" href="prompts.html" aria-label="جستجو"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <a class="icon-btn bm-link" href="bookmarks.html" aria-label="ذخیره‌شده‌ها" title="ذخیره‌شده‌ها"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21C7 16.5 3 13.2 3 9.3 3 6.4 5.2 4.5 7.7 4.5c1.7 0 3.3.9 4.3 2.4a5.1 5.1 0 0 1 4.3-2.4C18.8 4.5 21 6.4 21 9.3c0 3.9-4 7.2-9 11.7Z"/></svg></a>
+      <button class="icon-btn theme-toggle" aria-label="تغییر تم">
+        <span class="icon-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.7 4.7l1.8 1.8M17.5 17.5l1.8 1.8M4.7 19.3l1.8-1.8M17.5 6.5l1.8-1.8"/></svg></span>
+        <span class="icon-moon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A8.5 8.5 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg></span>
+      </button>
+      <a class="btn btn-primary" href="courses.html">مشاهده دوره‌ها</a>
+      <button class="icon-btn menu-btn" aria-label="منو"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav">
+    <a href="index.html">خانه</a><a href="prompts.html">کتابخانه پرامپت‌ها</a>
+    <a href="prompts.html?type=image">تصویری</a><a href="prompts.html?type=video">ویدیویی</a>
+    <a href="prompts.html?type=text">متنی</a><a href="about.html">درباره ما</a>
+  </nav>
+</header>
+
+<main class="detail-wrap" id="detailRoot">
+  <nav class="breadcrumbs" id="crumbs" aria-label="مسیر"></nav>
+  <div class="detail-head">
+    <div id="badges" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+    <h1 id="pTitle"></h1>
+    <p class="muted body-lg" id="pDesc"></p>
+    <div class="detail-meta" id="pMeta"></div>
+  </div>
+  <div class="detail-hero" id="hero"></div>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px">
+    <h2 class="hl-sm">متن پرامپت</h2>
+    <div style="display:flex;align-items:center;gap:8px">
+      <button class="bookmark bookmark-lg" data-id="" aria-label="ذخیره پرامپت">♡</button>
+      <div class="lang-switch" role="tablist" aria-label="زبان پرامپت">
+      <button class="active" id="btnFa">فارسی</button>
+      <button id="btnEn">English</button>
+    </div>
+  </div>
+
+  <div class="prompt-box">
+    <div class="prompt-box-bar">
+      <span class="title">💻 <span id="langInd" class="lang-ind">فارسی — RTL</span></span>
+      <span class="spacer"></span>
+      <span class="char-count" id="charCount"></span>
+      <button class="copy-btn" id="copyMain" style="flex:0 0 auto;min-width:120px">⧉ کپی پرامپت</button>
+    </div>
+    <div class="prompt-body rtl collapsed" id="promptBody" dir="rtl"></div>
+    <button class="expand-btn" id="expandBtn">نمایش کامل پرامپت ↓</button>
+  </div>
+
+  <div class="panel" id="varPanel" hidden>
+    <h2>🎛 شخصی‌سازی پرامپت</h2>
+    <p class="muted" style="margin-bottom:16px">متغیرها را پر کنید تا پرامپت برای شما به‌روزرسانی شود.</p>
+    <div class="var-panel" id="varRows"></div>
+  </div>
+
+  <div class="panel" id="paramsPanel" hidden>
+    <h2>⚙ پارامترهای پیشنهادی</h2>
+    <div class="param-grid" id="paramsGrid"></div>
+    <div class="neg-prompt" id="negPrompt" hidden></div>
+  </div>
+
+  <div class="panel">
+    <h2>🧭 چطور از این پرامپت استفاده کنم؟</h2>
+    <div class="steps">
+      <div class="step"><span class="step-num">۱</span><div><h5>انتخاب ابزار</h5><p>یکی از ابزارهای سازگار با این پرامپت (بخش «مدل سازگار» در بالا) را باز کنید.</p></div></div>
+      <div class="step"><span class="step-num">۲</span><div><h5>کپی پرامپت</h5><p>روی دکمه «کپی پرامپت» بزنید تا متن کامل نسخه انتخاب‌شده در حافظه قرار بگیرد.</p></div></div>
+      <div class="step"><span class="step-num">۳</span><div><h5>شخصی‌سازی اطلاعات</h5><p>اگر داخل پرامپت متغیرهایی مانند موضوع، رنگ، سبک یا نام وجود دارد، آن‌ها را با اطلاعات خودتان جایگزین کنید.</p></div></div>
+      <div class="step"><span class="step-num">۴</span><div><h5>اجرای پرامپت</h5><p>متن را در بخش ورود ابزار هوش مصنوعی قرار دهید و درخواست را اجرا کنید.</p></div></div>
+      <div class="step"><span class="step-num">۵</span><div><h5>بهینه‌سازی نتیجه</h5><p>اگر خروجی دقیقاً مطابق انتظارتان نبود، متغیرها یا توضیحات پرامپت را تغییر دهید و دوباره امتحان کنید.</p></div></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>💡 پرامپت‌های مرتبط</h2>
+    <div class="grid-cards" id="related" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))"></div>
+  </div>
+</main>
+
+<div class="empty-state" id="notFound" hidden>
+  <div class="ico">🤔</div>
+  <h3>پرامپت پیدا نشد!</h3>
+  <p>ممکن است این پرامپت حذف شده باشد.</p>
+  <br><a class="btn btn-primary" href="prompts.html">بازگشت به کتابخانه</a>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" style="color:#fff">
+          <img class="footer-logo" src="assets/logo2.svg" alt="آکادمی بیات — Bayat Academy">
+          <span hidden>آکادمی بیات</span>
+        </a>
+        <p>مرجع تخصصی پرامپت‌های هوش مصنوعی برای فارسی‌زبانان.</p>
+      </div>
+      <div><h4>کتابخانه پرامپت</h4><ul><li><a href="prompts.html?type=image">تصویری</a></li><li><a href="prompts.html?type=video">ویدیویی</a></li><li><a href="prompts.html?type=text">متنی</a></li><li><a href="prompts.html">همه پرامپت‌ها</a></li></ul></div>
+      <div><h4>آکادمی</h4><ul><li><a href="about.html">درباره ما</a></li><li><a href="courses.html">دوره‌ها</a></li><li><a href="contact.html">تماس با ما</a></li></ul></div>
+      <div><h4>لینک‌های مفید</h4><ul><li><a href="#">حریم خصوصی</a></li><li><a href="#">قوانین استفاده</a></li><li><a href="#">سوالات متداول</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© ۱۴۰۴ آکادمی بیات — تمامی حقوق محفوظ است.</span></div>
+  </div>
+</footer>
+
+<div class="toast" role="status">✓ پرامپت کپی شد</div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+(function () {
+  const id = new URLSearchParams(location.search).get("id");
+  const p = PROMPTS.find(function (x) { return x.id === id; });
+  if (!p) { document.getElementById("detailRoot").hidden = true; document.getElementById("notFound").hidden = false; return; }
+  document.title = p.title_fa + " — آکادمی بیات";
+
+  const esc = function (s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); };
+
+  // breadcrumbs
+  document.getElementById("crumbs").innerHTML =
+    '<a href="index.html">خانه</a><span class="sep">/</span>' +
+    '<a href="prompts.html?type=' + p.type + '">پرامپت‌های ' + TYPE_FA[p.type] + '</a><span class="sep">/</span>' +
+    '<a href="prompts.html?cat=' + encodeURIComponent(p.category) + '">' + esc(p.category) + '</a><span class="sep">/</span>' +
+    '<span>' + esc(p.title_fa) + '</span>';
+
+  document.getElementById("badges").innerHTML =
+    '<span class="badge badge-model">' + esc(p.models[0]) + '</span>' +
+    '<span class="badge badge-type-' + p.type + '">' + TYPE_FA[p.type] + '</span>' +
+    (p.featured ? '<span class="badge badge-featured">★ منتخب آکادمی</span>' : '');
+
+  document.getElementById("pTitle").textContent = p.title_fa;
+  document.getElementById("pDesc").textContent = p.desc_fa;
+  document.getElementById("pMeta").innerHTML =
+    '<span class="cat" style="color:var(--accent);font-weight:700">📁 ' + esc(p.category) + '</span>' +
+    '<span>مدل‌ها: ' + p.models.join("، ") + '</span>' +
+    '<span><i class="diff-dot diff-' + p.difficulty + '"></i>سطح: ' + p.difficulty + '</span>' +
+    '<span>آخرین به‌روزرسانی: ' + esc(p.updated) + '</span>' +
+    '<span>تیم تحریریه آکادمی بیات</span>';
+
+  // hero visual
+  const hero = document.getElementById("hero");
+  if (p.type === "text") {
+    hero.innerHTML = '<div class="ph-txt"><span></span><span></span><span></span><span></span></div>';
+  } else {
+    hero.innerHTML = '<div class="ph" style="background:linear-gradient(135deg,' + p.pv[0] + ',' + p.pv[1] + ')">' + (p.type === "video" ? "▶" : "✦") + '</div>';
+  }
+
+  // language switch — two separate fields, never auto-translate
+  let lang = "fa";
+  const body = document.getElementById("promptBody");
+  function renderPrompt() {
+    const text = lang === "fa" ? p.prompt_fa : p.prompt_en;
+    body.textContent = text;
+    body.className = "prompt-body " + (lang === "fa" ? "rtl collapsed" : "ltr collapsed");
+    body.dir = lang === "fa" ? "rtl" : "ltr";
+    document.getElementById("langInd").textContent = lang === "fa" ? "فارسی — RTL" : "English — LTR";
+    document.getElementById("charCount").textContent = text.length + " کاراکتر";
+    document.getElementById("expandBtn").textContent = "نمایش کامل پرامپت ↓";
+    updateVars();
+  }
+  document.getElementById("btnFa").addEventListener("click", function () {
+    lang = "fa"; this.classList.add("active"); document.getElementById("btnEn").classList.remove("active"); renderPrompt();
+  });
+  document.getElementById("btnEn").addEventListener("click", function () {
+    lang = "en"; this.classList.add("active"); document.getElementById("btnFa").classList.remove("active"); renderPrompt();
+  });
+
+  // expand / collapse
+  document.getElementById("expandBtn").addEventListener("click", function () {
+    const open = body.classList.toggle("expanded");
+    body.classList.toggle("collapsed", !open);
+    this.textContent = open ? "جمع کردن پرامپت ↑" : "نمایش کامل پرامپت ↓";
+  });
+
+  // copy — copies the full selected-language version, never the truncated preview
+  document.getElementById("copyMain").addEventListener("click", function () {
+    copyText(lang === "fa" ? p.prompt_fa : p.prompt_en, this);
+  });
+
+  // variables — live substitution into the visible prompt
+  function updateVars() {
+    let text = lang === "fa" ? p.prompt_fa : p.prompt_en;
+    document.querySelectorAll("#varRows input").forEach(function (inp) {
+      if (inp.value.trim()) text = text.split(inp.dataset.key).join(inp.value.trim());
+    });
+    body.textContent = text;
+    document.getElementById("charCount").textContent = text.length + " کاراکتر";
+  }
+  if (p.variables && p.variables.length) {
+    const vp = document.getElementById("varPanel");
+    vp.hidden = false;
+    document.getElementById("varRows").innerHTML = p.variables.map(function (v) {
+      return '<div class="var-row"><label>' + esc(v.key) + '</label><input data-key="' + esc(v.key) + '" placeholder="' + esc(v.placeholder) + '"></div>';
+    }).join("");
+    document.getElementById("varRows").addEventListener("input", updateVars);
+  }
+
+  // params + negative prompt
+  if (p.params && p.params.length) {
+    document.getElementById("paramsPanel").hidden = false;
+    document.getElementById("paramsGrid").innerHTML = p.params.map(function (pr) {
+      return '<div class="param"><div class="k">' + esc(pr.k) + '</div><div class="v">' + esc(pr.v) + '</div></div>';
+    }).join("");
+    if (p.negative) {
+      const np = document.getElementById("negPrompt");
+      np.hidden = false;
+      np.innerHTML = "<b>Negative Prompt</b>" + esc(p.negative);
+    }
+  }
+
+  // set bookmark button state for this prompt
+  const bmBtn = document.querySelector(".bookmark-lg");
+  bmBtn.dataset.id = p.id;
+
+  // related prompts
+  const rel = PROMPTS.filter(function (x) { return x.id !== p.id && (x.category === p.category || x.type === p.type); }).slice(0, 3);
+  document.getElementById("related").innerHTML = rel.map(renderCard).join("");
+  renderPrompt();
+})();
+</script>
+</body>
+</html>

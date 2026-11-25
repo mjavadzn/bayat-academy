@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <script>(function(){document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark"})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>کتابخانه پرامپت‌ها — آکادمی بیات</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark brand-mark-img"><img src="assets/logo.svg" alt="لوگوی آکادمی بیات"></span>
+      <span>آکادمی بیات<small>کتابخانه پرامپت‌های هوش مصنوعی</small></span>
+    </a>
+    <nav class="main-nav" aria-label="ناوبری اصلی">
+      <a href="index.html">خانه</a>
+      <a href="prompts.html">کتابخانه پرامپت‌ها</a>
+      <a href="prompts.html?type=image">پرامپت‌های تصویری</a>
+      <a href="prompts.html?type=video">پرامپت‌های ویدیویی</a>
+      <a href="prompts.html?type=text">پرامپت‌های متنی</a>
+      <a href="about.html">درباره ما</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn search-trigger" href="prompts.html" aria-label="جستجو"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <a class="icon-btn bm-link" href="bookmarks.html" aria-label="ذخیره‌شده‌ها" title="ذخیره‌شده‌ها"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21C7 16.5 3 13.2 3 9.3 3 6.4 5.2 4.5 7.7 4.5c1.7 0 3.3.9 4.3 2.4a5.1 5.1 0 0 1 4.3-2.4C18.8 4.5 21 6.4 21 9.3c0 3.9-4 7.2-9 11.7Z"/></svg></a>
+      <button class="icon-btn theme-toggle" aria-label="تغییر تم">
+        <span class="icon-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.7 4.7l1.8 1.8M17.5 17.5l1.8 1.8M4.7 19.3l1.8-1.8M17.5 6.5l1.8-1.8"/></svg></span>
+        <span class="icon-moon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A8.5 8.5 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg></span>
+      </button>
+      <a class="btn btn-primary" href="courses.html">مشاهده دوره‌ها</a>
+      <button class="icon-btn menu-btn" aria-label="منو"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav">
+    <a href="index.html">خانه</a><a href="prompts.html">کتابخانه پرامپت‌ها</a>
+    <a href="prompts.html?type=image">تصویری</a><a href="prompts.html?type=video">ویدیویی</a>
+    <a href="prompts.html?type=text">متنی</a><a href="about.html">درباره ما</a>
+  </nav>
+</header>
+
+<main class="container">
+  <div class="page-head">
+    <h1>کتابخانه پرامپت‌ها</h1>
+    <p>جستجو، فیلتر و کپی پرامپت‌های حرفه‌ای دوزبانه</p>
+  </div>
+
+  <div class="toolbar">
+    <form class="search-bar" id="searchForm" style="max-width:none;flex:1">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="searchInput" placeholder="جستجو در پرامپت‌ها…" aria-label="جستجو">
+      <button class="btn btn-primary" type="submit">جستجو</button>
+    </form>
+    <button class="btn btn-ghost filter-toggle" id="filterToggle">⚙ فیلترها</button>
+    <select id="sortSel" aria-label="مرتب‌سازی">
+      <option value="new">جدیدترین</option>
+      <option value="popular">محبوب‌ترین</option>
+      <option value="copied">بیشترین کپی</option>
+      <option value="featured">منتخب آکادمی</option>
+    </select>
+  </div>
+
+  <div class="chips" id="activeChips"></div>
+
+  <div class="library-layout">
+    <aside class="filters" id="filters">
+      <div class="filter-head"><strong>فیلترها</strong><button class="icon-btn" id="closeFilters" aria-label="بستن">✕</button></div>
+      <div class="filter-group">
+        <h4>نوع پرامپت</h4>
+        <label class="check"><input type="checkbox" class="f-type" value="image"> 🖼 تصویری</label>
+        <label class="check"><input type="checkbox" class="f-type" value="video"> 🎬 ویدیویی</label>
+        <label class="check"><input type="checkbox" class="f-type" value="text"> 📝 متنی</label>
+      </div>
+      <div class="filter-group">
+        <h4>مدل هوش مصنوعی</h4>
+        <div id="modelChecks"></div>
+      </div>
+      <div class="filter-group">
+        <h4>سطح دشواری</h4>
+        <label class="check"><input type="checkbox" class="f-diff" value="مبتدی"> مبتدی</label>
+        <label class="check"><input type="checkbox" class="f-diff" value="متوسط"> متوسط</label>
+        <label class="check"><input type="checkbox" class="f-diff" value="پیشرفته"> پیشرفته</label>
+      </div>
+      <div class="filter-group">
+        <h4>دسته‌بندی</h4>
+        <div id="catChecks"></div>
+      </div>
+      <button class="btn btn-ghost" id="clearAll">پاک کردن همه فیلترها</button>
+    </aside>
+
+    <div>
+      <div class="results-count" id="resultCount"></div>
+      <div class="grid-cards" id="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="ico">🔍</div>
+        <h3>چیزی پیدا نکردیم!</h3>
+        <p>عبارت دیگری امتحان کنید یا فیلترها را حذف کنید.</p>
+        <br><button class="btn btn-primary" id="emptyClear">حذف فیلترها</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" style="color:#fff">
+          <img class="footer-logo" src="assets/logo2.svg" alt="آکادمی بیات — Bayat Academy">
+          <span hidden>آکادمی بیات</span>
+        </a>
+        <p>مرجع تخصصی پرامپت‌های هوش مصنوعی برای فارسی‌زبانان.</p>
+      </div>
+      <div><h4>کتابخانه پرامپت</h4><ul><li><a href="prompts.html?type=image">تصویری</a></li><li><a href="prompts.html?type=video">ویدیویی</a></li><li><a href="prompts.html?type=text">متنی</a></li><li><a href="prompts.html">همه پرامپت‌ها</a></li></ul></div>
+      <div><h4>آکادمی</h4><ul><li><a href="about.html">درباره ما</a></li><li><a href="courses.html">دوره‌ها</a></li><li><a href="contact.html">تماس با ما</a></li></ul></div>
+      <div><h4>لینک‌های مفید</h4><ul><li><a href="#">حریم خصوصی</a></li><li><a href="#">قوانین استفاده</a></li><li><a href="#">سوالات متداول</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© ۱۴۰۴ آکادمی بیات — تمامی حقوق محفوظ است.</span></div>
+  </div>
+</footer>
+
+<div class="toast" role="status">✓ پرامپت کپی شد</div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+(function () {
+  const params = new URLSearchParams(location.search);
+  const state = { q: params.get("q") || "", types: [], models: [], diffs: [], cats: [], sort: "new" };
+  if (params.get("type")) state.types.push(params.get("type"));
+  if (params.get("cat")) state.cats.push(params.get("cat"));
+
+  const $ = function (s) { return document.querySelector(s); };
+  $("#searchInput").value = state.q;
+  $("#modelChecks").innerHTML = MODELS.map(function (m) {
+    return '<label class="check"><input type="checkbox" class="f-model" value="' + m + '"> ' + m + "</label>";
+  }).join("");
+  $("#catChecks").innerHTML = CATEGORIES.map(function (c) {
+    return '<label class="check"><input type="checkbox" class="f-cat" value="' + c.name + '"> ' + c.name + "</label>";
+  }).join("");
+
+  const sorts = {
+    new: function (a, b) { return b.updated.localeCompare(a.updated); },
+    popular: function (a, b) { return parseFloat(b.uses.replace(/,/g, "")) - parseFloat(a.uses.replace(/,/g, "")); },
+    copied: function (a, b) { return parseFloat(b.uses.replace(/,/g, "")) - parseFloat(a.uses.replace(/,/g, "")); },
+    featured: function (a, b) { return (b.featured ? 1 : 0) - (a.featured ? 1 : 0); }
+  };
+
+  function apply() {
+    let list = PROMPTS.slice();
+    if (state.q) {
+      const q = state.q.toLowerCase();
+      list = list.filter(function (p) {
+        return (p.title_fa + p.title_en + p.desc_fa + p.prompt_fa + p.prompt_en + p.category).toLowerCase().includes(q);
+      });
+    }
+    if (state.types.length) list = list.filter(function (p) { return state.types.includes(p.type); });
+    if (state.models.length) list = list.filter(function (p) { return p.models.some(function (m) { return state.models.includes(m); }); });
+    if (state.diffs.length) list = list.filter(function (p) { return state.diffs.includes(p.difficulty); });
+    if (state.cats.length) list = list.filter(function (p) { return state.cats.includes(p.category); });
+    list.sort(sorts[state.sort] || sorts.new);
+
+    $("#grid").innerHTML = list.map(renderCard).join("");
+    $("#emptyState").hidden = list.length > 0;
+    $("#resultCount").textContent = list.length ? list.length + " پرامپت پیدا شد" : "";
+    renderChips();
+  }
+
+  function renderChips() {
+    const chips = [];
+    if (state.q) chips.push({ k: "q", label: "جستجو: " + state.q });
+    state.types.forEach(function (t) { chips.push({ k: "type", v: t, label: TYPE_FA[t] }); });
+    state.models.forEach(function (m) { chips.push({ k: "model", v: m, label: m }); });
+    state.diffs.forEach(function (d) { chips.push({ k: "diff", v: d, label: d }); });
+    state.cats.forEach(function (c) { chips.push({ k: "cat", v: c, label: c }); });
+    $("#activeChips").innerHTML = chips.map(function (c) {
+      return '<span class="chip">' + c.label +
+        ' <button data-k="' + c.k + '" data-v="' + c.v + '" aria-label="حذف فیلتر">✕</button></span>';
+    }).join("");
+  }
+
+  $("#activeChips").addEventListener("click", function (e) {
+    const b = e.target.closest("button"); if (!b) return;
+    const k = b.dataset.k, v = b.dataset.v;
+    if (k === "q") { state.q = ""; $("#searchInput").value = ""; }
+    if (k === "type") state.types = state.types.filter(function (x) { return x !== v; });
+    if (k === "model") state.models = state.models.filter(function (x) { return x !== v; });
+    if (k === "diff") state.diffs = state.diffs.filter(function (x) { return x !== v; });
+    if (k === "cat") state.cats = state.cats.filter(function (x) { return x !== v; });
+    const cb = document.querySelector('.f-type[value="' + v + '"],.f-model[value="' + v + '"],.f-diff[value="' + v + '"],.f-cat[value="' + v + '"]');
+    if (cb) cb.checked = false;
+    apply();
+  });
+
+  function syncFromUI() {
+    state.types = $$map(".f-type"); state.models = $$map(".f-model");
+    state.diffs = $$map(".f-diff"); state.cats = $$map(".f-cat");
+    apply();
+  }
+  function $$map(sel) {
+    return Array.prototype.slice.call(document.querySelectorAll(sel + ":checked")).map(function (el) { return el.value; });
+  }
+  document.addEventListener("change", function (e) {
+    if (e.target.matches(".f-type,.f-model,.f-diff,.f-cat")) syncFromUI();
+  });
+  $("#searchForm").addEventListener("submit", function (e) { e.preventDefault(); state.q = $("#searchInput").value.trim(); apply(); });
+  $("#sortSel").addEventListener("change", function () { state.sort = this.value; apply(); });
+  function clear() {
+    document.querySelectorAll(".f-type,.f-model,.f-diff,.f-cat").forEach(function (c) { c.checked = false; });
+    state.q = ""; $("#searchInput").value = ""; state.types = []; state.models = []; state.diffs = []; state.cats = [];
+    apply();
+  }
+  $("#clearAll").addEventListener("click", clear);
+  $("#emptyClear").addEventListener("click", clear);
+  $("#filterToggle").addEventListener("click", function () { $("#filters").classList.toggle("open"); });
+  $("#closeFilters").addEventListener("click", function () { $("#filters").classList.remove("open"); });
+
+  // set checked from URL params
+  if (params.get("type")) document.querySelector('.f-type[value="' + params.get("type") + '"]').checked = true;
+  if (params.get("cat")) document.querySelector('.f-cat[value="' + params.get("cat") + '"]').checked = true;
+  apply();
+})();
+</script>
+</body>
+</html>

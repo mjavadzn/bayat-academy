@@ -1,0 +1,186 @@
+/* داده پرامپت‌ها — هر پرامپت دو فیلد جداگانه prompt_fa و prompt_en دارد */
+const PROMPTS = [
+  {
+    id: "cinematic-portrait",
+    title_fa: "ساخت پرتره سینمایی فوق‌واقع‌گرایانه",
+    title_en: "Ultra-Realistic Cinematic Portrait",
+    desc_fa: "پرتره‌ای سینمایی با نورپردازی دراماتیک و جزئیات پوستی واقع‌گرایانه بسازید.",
+    desc_en: "Create a cinematic portrait with dramatic lighting and realistic skin detail.",
+    type: "image", category: "عکاسی", models: ["Midjourney", "Flux", "Stable Diffusion"],
+    difficulty: "متوسط", featured: true, updated: "۱۴۰۴/۰۹/۰۱", uses: "۳٬۲۴۰",
+    pv: ["#1E3A8A", "#7C3AED"],
+    prompt_fa: "پرتره سینمایی از {{subject}} با {{outfit}}، نورپردازی کناری دراماتیک، پس‌زمینهٔ تیره با عمق میدان کم، جزئیات پوستی واقع‌گرایانه، لنز ۸۵ میلی‌متری، دیافراگم f/1.4، کیفیت فوق‌العاده، سبک عکاسی سینمایی",
+    prompt_en: "Cinematic portrait of {{subject}} wearing {{outfit}}, dramatic side lighting, dark background with shallow depth of field, hyper-realistic skin detail, 85mm lens, f/1.4, ultra high quality, cinematic photography style",
+    variables: [
+      { key: "{{subject}}", label_fa: "موضوع", placeholder: "مثلاً: مرد جوان با چشمان آبی" },
+      { key: "{{outfit}}", label_fa: "پوشش", placeholder: "مثلاً: کت پشمی خاکستری" }
+    ],
+    params: [{ k: "Aspect Ratio", v: "3:4" }, { k: "Style", v: "Cinematic" }, { k: "Chaos", v: "15" }],
+    negative: "blurry, low quality, cartoon, distorted face, extra fingers, watermark"
+  },
+  {
+    id: "product-shot",
+    title_fa: "عکاسی تبلیغاتی محصول در استودیو",
+    title_en: "Studio Product Advertising Shot",
+    desc_fa: "عکس تبلیغاتی حرفه‌ای برای محصول با پس‌زمینه رنگی و نور استودیویی.",
+    desc_en: "Professional advertising photo of a product with colored backdrop and studio light.",
+    type: "image", category: "طراحی و گرافیک", models: ["Midjourney", "Flux"],
+    difficulty: "مبتدی", featured: false, updated: "۱۴۰۴/۰۸/۲۲", uses: "۲٬۱۱۰",
+    pv: ["#0891B2", "#6366F1"],
+    prompt_fa: "عکس تبلیغاتی محصول {{product}} روی سطح مرمری، پس‌زمینهٔ {{color}}، نورپردازی سه‌نقطه‌ای استودیو، انعکاس ملایم، سبک عکاسی تجاری، وضوح ۸K",
+    prompt_en: "Advertising shot of {{product}} on a marble surface, {{color}} backdrop, three-point studio lighting, soft reflections, commercial photography style, 8K resolution",
+    variables: [{ key: "{{product}}", label_fa: "نام محصول", placeholder: "مثلاً: عطر لوکس" }, { key: "{{color}}", label_fa: "رنگ پس‌زمینه", placeholder: "مثلاً: سرمه‌ای" }],
+    params: [{ k: "Aspect Ratio", v: "1:1" }, { k: "Stylize", v: "250" }]
+  },
+  {
+    id: "product-ad-video",
+    title_fa: "تبلیغ ویدیویی ۱۵ ثانیه‌ای محصول",
+    title_en: "15-Second Product Ad Video",
+    desc_fa: "سناریوی حرکت دوربین برای یک ویدیوی تبلیغاتی کوتاه و اثرگذار.",
+    desc_en: "Camera-movement script for a short, impactful product ad video.",
+    type: "video", category: "ویدیو و سینما", models: ["Runway", "Kling", "Veo"],
+    difficulty: "متوسط", featured: true, updated: "۱۴۰۴/۰۹/۰۵", uses: "۱٬۴۸۰",
+    pv: ["#7C3AED", "#06B6D4"],
+    prompt_fa: "ویدیوی تبلیغاتی {{product}}: دوربین آرام از پایین به بالا حرکت می‌کند، نور طلایی غروب، ذرات معلق در هوا، حرکت آهسته، موسیقی حماسی، کیفیت سینمایی ۴K",
+    prompt_en: "Ad video of {{product}}: camera slowly tilts up, golden hour lighting, floating dust particles, slow motion, epic music, cinematic 4K quality",
+    variables: [{ key: "{{product}}", label_fa: "نام محصول", placeholder: "مثلاً: ساعت هوشمند" }],
+    params: [{ k: "Duration", v: "15s" }, { k: "Motion", v: "5" }]
+  },
+  {
+    id: "content-calendar",
+    title_fa: "تقویم محتوایی یک‌ماهه اینستاگرام",
+    title_en: "One-Month Instagram Content Calendar",
+    desc_fa: "برنامه‌ریزی کامل محتوای یک ماه برای پیج اینستاگرام کسب‌وکار شما.",
+    desc_en: "A full month content plan for your business Instagram page.",
+    type: "text", category: "شبکه‌های اجتماعی", models: ["ChatGPT", "Claude", "Gemini"],
+    difficulty: "مبتدی", featured: true, updated: "۱۴۰۴/۰۹/۱۰", uses: "۴٬۵۲۰",
+    pv: ["#2563EB", "#A855F7"],
+    prompt_fa: "به عنوان استراتژیست شبکه‌های اجتماعی عمل کن. برای کسب‌وکار «{{business}}» در حوزهٔ {{niche}}، یک تقویم محتوایی ۳۰ روزه برای اینستاگرام طراحی کن: روز، نوع محتوا (ریلز/کپشن/استوری)، عنوان، کپشن پیشنهادی با لحن {{tone}}، هشتگ‌های مرتبط و بهترین ساعت انتشار.",
+    prompt_en: "Act as a social media strategist. For the business \"{{business}}\" in the {{niche}} niche, design a 30-day Instagram content calendar: day, content type (reel/caption/story), title, suggested caption in a {{tone}} tone, relevant hashtags and best posting time.",
+    variables: [{ key: "{{business}}", label_fa: "نام کسب‌وکار", placeholder: "مثلاً: کافه بیات" }, { key: "{{niche}}", label_fa: "حوزه", placeholder: "مثلاً: قهوه تخصصی" }, { key: "{{tone}}", label_fa: "لحن", placeholder: "مثلاً: صمیمی" }],
+    params: [{ k: "Output", v: "Table" }, { k: "Language", v: "FA/EN" }]
+  },
+  {
+    id: "seo-article",
+    title_fa: "مقاله سئو شده با ساختار H2 و H3",
+    title_en: "SEO Article with H2/H3 Structure",
+    desc_fa: "نوشتن مقاله‌ای کامل و بهینه برای موتورهای جستجو حول کلمه کلیدی هدف.",
+    desc_en: "Write a complete, search-optimized article around a target keyword.",
+    type: "text", category: "تولید محتوا", models: ["ChatGPT", "Claude"],
+    difficulty: "متوسط", featured: false, updated: "۱۴۰۴/۰۸/۱۴", uses: "۳٬۷۶۰",
+    pv: ["#0EA5E9", "#7C3AED"],
+    prompt_fa: "یک مقالهٔ ۱۲۰۰ کلمه‌ای سئو شده دربارهٔ «{{topic}}» بنویس. کلمهٔ کلیدی اصلی: {{keyword}}. ساختار: عنوان جذاب، مقدمه، حداقل ۴ تیتر H2 با زیربخش‌های H3، نتیجه‌گیری، و متا دیسکریپشن ۱۵۵ کاراکتری. لحن: حرفه‌ای و روان.",
+    prompt_en: "Write a 1,200-word SEO article about \"{{topic}}\". Main keyword: {{keyword}}. Structure: catchy title, intro, at least 4 H2 sections with H3 subsections, conclusion, and a 155-character meta description. Tone: professional and fluent.",
+    variables: [{ key: "{{topic}}", label_fa: "موضوع", placeholder: "مثلاً: مزایای قهوه سبز" }, { key: "{{keyword}}", label_fa: "کلمه کلیدی", placeholder: "مثلاً: قهوه سبز" }],
+    params: [{ k: "Words", v: "1200" }]
+  },
+  {
+    id: "cyberpunk-city",
+    title_fa: "شهر سایبرپانک در شب بارانی",
+    title_en: "Cyberpunk City on a Rainy Night",
+    desc_fa: "منظره شهری آینده‌نگر با بازتاب نئون روی آسفالت خیس.",
+    desc_en: "Futuristic cityscape with neon reflections on wet asphalt.",
+    type: "image", category: "طراحی و گرافیک", models: ["Midjourney", "Stable Diffusion", "Flux"],
+    difficulty: "مبتدی", featured: false, updated: "۱۴۰۴/۰۷/۳۰", uses: "۵٬۹۰۰",
+    pv: ["#4F46E5", "#06B6D4"],
+    prompt_fa: "خیابان شهر سایبرپانک در شب بارانی، تابلوهای نئون بنفش و فیروزه‌ای، بازتاب نور روی آسفالت خیس، عابران با چتر، نمای خیابانی، جوّ سینمایی، جزئیات بالا",
+    prompt_en: "Cyberpunk city street on a rainy night, purple and cyan neon signs, light reflections on wet asphalt, pedestrians with umbrellas, street-level view, cinematic atmosphere, high detail",
+    params: [{ k: "Aspect Ratio", v: "16:9" }, { k: "Chaos", v: "30" }],
+    negative: "daylight, people close-up, low resolution, text, watermark"
+  },
+  {
+    id: "code-review",
+    title_fa: "بازبینی کد مثل یک ارشد واتس‌آپ",
+    title_en: "Senior-Level Code Review",
+    desc_fa: "کدتان را مثل یک مهندس ارشد بازبینی و اصلاح کنید.",
+    desc_en: "Have your code reviewed and fixed like a senior engineer would.",
+    type: "text", category: "برنامه‌نویسی", models: ["ChatGPT", "Claude", "Gemini"],
+    difficulty: "پیشرفته", featured: false, updated: "۱۴۰۴/۰۹/۱۲", uses: "۲٬۸۴۰",
+    pv: ["#004AC6", "#06B6D4"],
+    prompt_fa: "به عنوان یک مهندس نرم‌افزار ارشد عمل کن. کد زیر را بازبینی کن و موارد زیر را گزارش بده: ۱) باگ‌های احتمالی ۲) مشکلات امنیتی ۳) مشکلات کارایی ۴) خوانایی و نام‌گذاری. سپس نسخهٔ اصلاح‌شده را با توضیح هر تغییر ارائه بده.\n\nکد:\n{{code}}",
+    prompt_en: "Act as a senior software engineer. Review the code below and report: 1) likely bugs 2) security issues 3) performance issues 4) readability and naming. Then provide the fixed version with an explanation of each change.\n\nCode:\n{{code}}",
+    variables: [{ key: "{{code}}", label_fa: "کد", placeholder: "کد خودتان را اینجا بگذارید" }],
+    params: [{ k: "Role", v: "Senior Engineer" }]
+  },
+  {
+    id: "logo-design",
+    title_fa: "طراحی لوگوی مینیمال برند",
+    title_en: "Minimal Brand Logo Design",
+    desc_fa: "ایده‌های لوگوی تمیز و مدرن با توضیح مفهومی برای برندتان.",
+    desc_en: "Clean, modern logo concepts with a rationale for your brand.",
+    type: "image", category: "طراحی و گرافیک", models: ["Midjourney", "Flux"],
+    difficulty: "مبتدی", featured: false, updated: "۱۴۰۴/۰۸/۰۵", uses: "۳٬۱۲۰",
+    pv: ["#A855F7", "#2563EB"],
+    prompt_fa: "لوگوی مینیمال وکتور برای «{{brand}}» در حوزهٔ {{industry}}، فرم هندسی ساده، حداکثر دو رنگ، پس‌زمینه سفید، سبک فلت، قابل استفاده در اندازه کوچک",
+    prompt_en: "Minimal vector logo for \"{{brand}}\" in the {{industry}} field, simple geometric form, maximum two colors, white background, flat style, scalable at small sizes",
+    variables: [{ key: "{{brand}}", label_fa: "نام برند", placeholder: "مثلاً: بیات" }, { key: "{{industry}}", label_fa: "حوزه", placeholder: "مثلاً: آموزش" }],
+    params: [{ k: "Aspect Ratio", v: "1:1" }, { k: "Style", v: "Flat" }]
+  },
+  {
+    id: "drone-nature",
+    title_fa: "نمای هوایی طبیعت با پهپاد",
+    title_en: "Aerial Drone Nature Shot",
+    desc_fa: "ویدیوی سینمایی نمای پهپادی از طبیعت با حرکت نرم دوربین.",
+    desc_en: "Cinematic aerial drone footage of nature with smooth camera motion.",
+    type: "video", category: "ویدیو و سینما", models: ["Runway", "Kling", "Veo"],
+    difficulty: "مبتدی", featured: false, updated: "۱۴۰۴/۰۸/۱۹", uses: "۱٬۹۷۰",
+    pv: ["#059669", "#06B6D4"],
+    prompt_fa: "نمای هوایی پهپاد از {{landscape}} در طلوع آفتاب، حرکت نرم به جلو، مه ملایم بین کوه‌ها، رنگ‌های سینمایی، حرکت آهسته، کیفیت ۴K",
+    prompt_en: "Aerial drone shot over {{landscape}} at sunrise, smooth forward motion, soft mist between mountains, cinematic color grading, slow movement, 4K quality",
+    variables: [{ key: "{{landscape}}", label_fa: "منظره", placeholder: "مثلاً: جنگل ابر" }],
+    params: [{ k: "Duration", v: "10s" }, { k: "Motion", v: "4" }]
+  },
+  {
+    id: "email-marketing",
+    title_fa: "کمپین ایمیل مارکتینگ با نرخ باز شدن بالا",
+    title_en: "High-Open-Rate Email Campaign",
+    desc_fa: "نوشتن سری ایمیل‌های تبلیغاتی با موضوع‌های جذاب و CTA مؤثر.",
+    desc_en: "Write a promo email series with catchy subject lines and effective CTAs.",
+    type: "text", category: "بازاریابی", models: ["ChatGPT", "Gemini"],
+    difficulty: "متوسط", featured: false, updated: "۱۴۰۴/۰۷/۲۵", uses: "۱٬۶۵۰",
+    pv: ["#F59E0B", "#7C3AED"],
+    prompt_fa: "یک کمپین ایمیل ۳ مرحله‌ای برای {{product}} بنویس: ایمیل معرفی، ایمیل یادآوری با محدودیت زمانی، و ایمیل آخرین فرصت. برای هر ایمیل: ۳ موضوع پیشنهادی زیر ۴۵ کاراکتر، متن بدنه حداکثر ۱۵۰ کلمه با لحن {{tone}}، و یک CTA واضح.",
+    prompt_en: "Write a 3-email campaign for {{product}}: an introduction email, an urgency reminder, and a last-chance email. For each: 3 subject lines under 45 characters, body max 150 words in a {{tone}} tone, and one clear CTA.",
+    variables: [{ key: "{{product}}", label_fa: "محصول", placeholder: "مثلاً: دوره هوش مصنوعی" }, { key: "{{tone}}", label_fa: "لحن", placeholder: "مثلاً: دوستانه" }],
+    params: [{ k: "Emails", v: "3" }]
+  },
+  {
+    id: "lesson-plan",
+    title_fa: "طراحی درس‌نامه آموزشی با تمرین",
+    title_en: "Lesson Plan with Exercises",
+    desc_fa: "درس‌نامه ساختاریافته برای معلمان و مدرسان با تمرین و ارزیابی.",
+    desc_en: "A structured lesson plan for teachers with exercises and assessment.",
+    type: "text", category: "آموزش", models: ["ChatGPT", "Claude", "Gemini"],
+    difficulty: "مبتدی", featured: false, updated: "۱۴۰۴/۰۹/۰۲", uses: "۹۸۰",
+    pv: ["#22C55E", "#2563EB"],
+    prompt_fa: "برای موضوع «{{subject}}» مناسب سطح {{level}}، یک درس‌نامه ۶۰ دقیقه‌ای طراحی کن: اهداف یادگیری، بخش‌بندی زمانی، فعالیت تعاملی، ۳ تمرین عملی با پاسخ، و یک سنجش پایانی ۵ سؤالی.",
+    prompt_en: "For the topic \"{{topic}}\" at {{level}} level, design a 60-minute lesson plan: learning objectives, timed sections, an interactive activity, 3 practical exercises with answers, and a 5-question final quiz.",
+    variables: [{ key: "{{topic}}", label_fa: "موضوع", placeholder: "مثلاً: مقدمه‌ای بر هوش مصنوعی" }, { key: "{{level}}", label_fa: "سطح", placeholder: "مثلاً: مبتدی" }],
+    params: [{ k: "Duration", v: "60min" }]
+  },
+  {
+    id: "flat-illustration",
+    title_fa: "ایلاستریشن فلت برای اپلیکیشن",
+    title_en: "Flat Illustration for Apps",
+    desc_fa: "تصویرسازی فلت مدرن برای صفحات خوش‌آمدگویی اپلیکیشن.",
+    desc_en: "Modern flat illustrations for app onboarding screens.",
+    type: "image", category: "طراحی و گرافیک", models: ["Midjourney", "Flux", "Stable Diffusion"],
+    difficulty: "مبتدی", featured: false, updated: "۱۴۰۴/۰۸/۲۸", uses: "۲٬۳۴۰",
+    pv: ["#EC4899", "#6366F1"],
+    prompt_fa: "ایلاستریشن فلت از {{subject}} برای اپلیکیشن موبایل، فرم‌های هندسی ساده، پالت رنگ {{color}}، پس‌زمینه تمیز، سبک مینیمال اداری، بدون متن",
+    prompt_en: "Flat illustration of {{subject}} for a mobile app, simple geometric shapes, {{color}} palette, clean background, minimal corporate style, no text",
+    variables: [{ key: "{{subject}}", label_fa: "موضوع", placeholder: "مثلاً: تیم در حال کار" }, { key: "{{color}}", label_fa: "پالت رنگ", placeholder: "مثلاً: آبی و بنفش" }],
+    params: [{ k: "Aspect Ratio", v: "4:3" }, { k: "Style", v: "Flat" }],
+    negative: "text, realistic photo, 3d render, gradients noise"
+  }
+];
+
+const CATEGORIES = [
+  { name: "طراحی و گرافیک", icon: "🎨" }, { name: "عکاسی", icon: "📷" },
+  { name: "تولید محتوا", icon: "✍️" }, { name: "بازاریابی", icon: "📈" },
+  { name: "کسب‌وکار", icon: "💼" }, { name: "برنامه‌نویسی", icon: "💻" },
+  { name: "آموزش", icon: "🎓" }, { name: "ویدیو و سینما", icon: "🎬" },
+  { name: "شبکه‌های اجتماعی", icon: "📱" }, { name: "سایر موضوعات", icon: "✨" }
+];
+const MODELS = ["ChatGPT", "Claude", "Gemini", "Midjourney", "Flux", "Stable Diffusion", "Runway", "Kling", "Veo"];
+const TYPE_FA = { image: "تصویری", video: "ویدیویی", text: "متنی" };
